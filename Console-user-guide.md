@@ -6,6 +6,8 @@ $ [INSTALL_DIR]/elasticlib/bin/elasticlib
 
 where `[INSTALL_DIR]` is the Elasticlib installation parent directory. Please note that you certainly want to add the `[INSTALL_DIR]/elasticlib/bin/` directory to your `PATH`.
 
+
+
 ## Syntax
 
 The general syntax is:
@@ -18,6 +20,8 @@ $ command arg0 arg1   'arg with space'
 * Commands are lower-cased. They may contain a white space as the `create repository` command. In that latter case, the command name has not to be quoted.
 * Press the return key to execute the command.
 
+
+
 ## Getting help
 
 If you ever feel lost, the `help` command lists all available commands. In order to display more information about a given command, type:
@@ -26,7 +30,9 @@ If you ever feel lost, the `help` command lists all available commands. In order
 $ help '[COMMAND_NAME]'
 ```
 
-where `[COMMAND_NAME]` is the name of the command you are looking help for. Quotes may be omitted if the name of this command does not contains any space.
+where `[COMMAND_NAME]` is the name of the command you are looking help for. Quotes may be omitted if the name of this command does not contain any space.
+
+
 
 ## Miscellaneous features
 
@@ -35,6 +41,8 @@ where `[COMMAND_NAME]` is the name of the command you are looking help for. Quot
 * An OS specific command may be executed by prefixing it with an exclamation mark.
 * Ctrl+C exits the console and Ctrl+L clears the screen.
 * Built-in versions of the `ls`, `cd` and `pwd` commands are provided.
+
+
 
 ## Connecting to a node
 
@@ -51,12 +59,14 @@ _Connect to a node running on your LAN._
 $ connect http://192.168.1.10:9400
 ```
 
-Autocomplete may help you to find the node URI, but please note that since it is base on multicast discovery,
+Autocomplete may help you to find the node URI, but please note that since it is based on multicast discovery,
 which is unreliable, it could yield no result even if a node is up and reachable.
 
 Once connected, you may also:
 * Disconnect using the `disconnect` command.
 * Display informations on the node using the `node` command.
+
+
 
 ## Managing repositories
 
@@ -85,12 +95,12 @@ open: true
     ...
 ```
 
-A repository may opened and closed with the `open` and `close` commands. By default, a repository
+A repository may be opened and closed with the `open` and `close` commands. By default, a repository
 is always open. Once closed, all replications from or to this repository are stopped and you will
 no longer be able to carry any operation on this repository.
 
 You may also detach a repository from its current node with the `remove repository` command. Once
-detached, you can move the its folder to another place and attach it latter to another node with
+detached, you can move its folder to another place and attach it latter to another node with
 `add repository` command.
 
 A repository may also be physically deleted with the `drop repository` command. Please note that
