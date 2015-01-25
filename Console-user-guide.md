@@ -86,7 +86,7 @@ computer, but this repository will be created on the remote computer filesystem,
 You can list repositories of the node you are currently connected at with the `repositories` command. 
 Once you have created your repository, it should returns something like this:
 
-```
+```yaml
 $ repositories 
 name: repo
 guid: 58a55286b1d7f6835b2f396b64611259
@@ -159,7 +159,7 @@ folder and its sub-folders. Let's see some examples:
 
 _Import a PDF file called test.pdf_
 
-```
+```yaml
 $ put test.pdf
 operation: create               
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
@@ -168,7 +168,7 @@ revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
 
 _Import a folder called dir_
 
-```
+```yaml
 $ put dir
 Processing: dir/first.pdf
 operation: create               
@@ -238,7 +238,7 @@ $ update 2dbc2b4893c28963f181cc28839ab9951f5fc769
 If you have properly configured your editor, it should open with the current metadata
 revision in YAML format. Edit this file in order to get something like:
 
-```
+```yaml
 contentType: application/pdf
 fileName: test.pdf
 description: This is a test
@@ -247,7 +247,7 @@ description: This is a test
 Save and close the editor. If the operation succeeds, you should see a result similar
 to:
 
-```
+```yaml
 operation: update
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
 revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
@@ -270,7 +270,7 @@ The above command will download the _test.pdf_ content in your current working d
 
 Use the `head` command to see the latest metadata revision of a given content:
 
-```
+```yaml
 $ head 2dbc2b4893c28963f181cc28839ab9951f5fc769
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
 length: 2,8 Mo (2960478 octets)
@@ -284,8 +284,8 @@ metadata:
 
 The `revisions` command lists all revisions of a given content:
 
-```
-asterix/test:/home/guillaume$ revisions fa1a2a903f02a66b633fb798f03ed583d20eeea0 
+```yaml
+$ revisions fa1a2a903f02a66b633fb798f03ed583d20eeea0 
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
 length: 2,8 Mo (2960478 octets)
 revisions:
@@ -308,9 +308,9 @@ revisions:
 Use the `find` command to search contents. it takes a Lucene seach query as parameter.
 Some examples:
 
-_Find contents which file name starts with 'test':_
-```
-$ find fileName:test*
+_If you don't explicitely specify a field, the search is done on the content itself:_
+```yaml
+$ find test
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
 length: 2,8 Mo (2960478 octets)
 revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
@@ -321,14 +321,14 @@ metadata:
   fileName: test.pdf
 ```
 
+_Find contents which file name starts with 'test':_
+```
+$ find fileName:test*
+```
+
 _Find PDF contents:_
 ```
 $ find contentType:"application/pdf"
-```
-
-_If you don't explicitely specify a field, the search is done on the content itself:_
-```
-$ find test
 ```
 
 You can learn more about Lucene queries syntax on [the Lucene official documentation](http://lucene.apache.org/core/4_10_3/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#package_description).
@@ -340,7 +340,7 @@ You can learn more about Lucene queries syntax on [the Lucene official documenta
 Let's say you no longer want to keep the previously imported _test.pdf_ content. Use the
 `delete` command:
 
-```
+```yaml
 $ delete 2dbc2b4893c28963f181cc28839ab9951f5fc769
 operation: delete
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
@@ -353,7 +353,7 @@ revision: 876319457eb0927872d7740e0fb4089b1443916f
 All operations done a on repository can be rewieved using the `history` command.
 Here it may display something like this:
 
-```
+```yaml
 $ history
 seq: 3
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
