@@ -128,3 +128,255 @@ $ !mv /home/use/repo /opt/repository
 $ add repository /opt/repository/repo
 ok
 ```
+
+
+
+## Selecting a repository
+
+Once you've got a repository, it's time to populate it. Files stored in a repository
+are called contents. We are going to see in this section how to import contents,
+update associated metadata and retrieve them.
+
+All operations on contents are relative to a repository. Therefore, the first thing
+to do is to select the repository to use with the `use` command. For instance, type
+the following to select the repository we have previously created:
+
+```
+$ use repo
+```
+
+In the other hand, use the `leave` command to stop using the repository
+you have previously selected.
+
+
+
+## Importing contents
+
+In order to import contents in a repository, use the `put` command. Its single parameter
+is a path. If the path points to a file, a new content is created in the repository from
+this file. If it points to a folder, a new content is created from each file in this 
+folder and its sub-folders. Let's see some examples:
+
+_Import a PDF file called test.pdf_
+
+```
+$ put test.pdf
+operation: create               
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+```
+
+_Import a folder called dir_
+
+```
+$ put dir
+Processing: dir/first.pdf
+operation: create               
+content: 8ccac60d70f078887d34248fca9ce71995de5129
+revision: 6f6a11072dbb0b0f9c89ca932488e977dc4a78d2
+
+Processing: dir/aSubDir/second.png
+operation: create               
+content: 46fcbf2b73ec92600168b65f256712342bb3b45b
+revision: 1fb842e1c7d90f01a234a2268d34664b7d257cd1
+
+Processing: dir/aSubDir/third.mp3
+operation: create               
+content: 10675883f078d449beafb3e11e2da94705e2f89b
+revision: 0a27f4fecc884b56e08cc20fe14a75086e422d3c
+```
+
+For each file imported, the following happens:
+
+* A SHA-1 cryptographic hash of the content of the file is computed.
+It creates a long number that (in practice) uniquely identifies the file.
+You can see this hash on the previous example as the _content_ property of
+the result of the command. It is used as the identifier of the content in
+the repository.
+
+* If a content with this hash is already stored in the repository, the process
+stops there, indicating that the content is already stored. Otherwise metadata is 
+automatically extracted from the file.
+
+* The content of the file is then uploaded to the repository along with extracted
+metadata.
+
+
+
+## Updating metadata
+
+A content in the repository never changes (but it can be deleted, as we will
+see latter). In contrast, metadata associated with each content is versioned.
+When you import a content, a snapshot of associated metadata is stored along.
+Using the `update` command, you can modify this metadata. It will creates a second
+revision. Each metadata revision is stamped with a SHA-1, as you can see in previous
+examples with the _revision_ property.
+
+The `update` command loads the current revision in an editor of your choice. For this
+to be done, you have to define which editor to use in the console configuration. We will
+see latter all configuration related things, for the moment please type:
+
+```
+$ set editor [EDITOR]
+```
+
+Where you have to replace `[EDITOR]` with your favorite editor.
+Some possibilities that are expected to work properly:
+
+* `'gedit -sw'`
+* `'gvim -f'`
+* `emacs`
+* `kate`
+* `kwrite`
+
+Now, let's say you want to add a description to the previously imported _test.pdf_ file:
+
+```
+$ update 2dbc2b4893c28963f181cc28839ab9951f5fc769
+```
+
+If you have properly configured your editor, it should open with the current metadata
+revision in YAML format. Edit this file in order to get something like:
+
+```
+contentType: application/pdf
+fileName: test.pdf
+description: This is a test
+```
+
+Save and close the editor. If the operation succeeds, you should see a result similar
+to:
+
+```
+operation: update
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+```
+
+
+## Downloading contents
+
+Use the `get` command to download a content:
+
+```
+$ get 2dbc2b4893c28963f181cc28839ab9951f5fc769
+```
+
+The above command will download the _test.pdf_ content in your current working directory.
+
+
+
+## Reviewing metadata
+
+Use the `head` command to see the latest metadata revision of a given content:
+
+```
+$ head 2dbc2b4893c28963f181cc28839ab9951f5fc769
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+length: 2,8 Mo (2960478 octets)
+revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+parent: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+metadata:
+  contentType: application/pdf
+  description: This is a test
+  fileName: test.pdf
+```
+
+The `revisions` command lists all revisions of a given content:
+
+```
+asterix/test:/home/guillaume$ revisions fa1a2a903f02a66b633fb798f03ed583d20eeea0 
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+length: 2,8 Mo (2960478 octets)
+revisions:
+- revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+  parent: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+  metadata:
+    contentType: application/pdf
+    description: This is a test
+    fileName: test.pdf
+- revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+  metadata:
+    contentType: application/pdf
+    fileName: test.pdf
+```
+
+
+
+## Finding contents
+
+Use the `find` command to search contents. it takes a Lucene seach query as parameter.
+Some examples:
+
+_Find contents which file name starts with 'test':_
+```
+$ find fileName:test*
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+length: 2,8 Mo (2960478 octets)
+revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+parent: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+metadata:
+  contentType: application/pdf
+  description: This is a test
+  fileName: test.pdf
+```
+
+_Find PDF contents:_
+```
+$ find contentType:"application/pdf"
+```
+
+_If you don't explicitely specify a field, the search is done on the content itself:_
+```
+$ find test
+```
+
+You can learn more about Lucene queries syntax on [the Lucene official documentation](http://lucene.apache.org/core/4_10_3/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#package_description).
+
+
+
+## Deleting contents
+
+Let's say you no longer want to keep the previously imported _test.pdf_ content. Use the
+`delete` command:
+
+```
+$ delete 2dbc2b4893c28963f181cc28839ab9951f5fc769
+operation: delete
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: 876319457eb0927872d7740e0fb4089b1443916f
+```
+
+
+## The repository history
+
+All operations done a on repository can be rewieved using the `history` command.
+Here it may display something like this:
+
+```
+$ history
+seq: 3
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: 876319457eb0927872d7740e0fb4089b1443916f
+timestamp: 23 janvier 2015 00:01:50 CET
+operation: delete
+
+seq: 2
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+timestamp: 23 janvier 2015 00:01:33 CET
+operation: update
+
+seq: 1
+content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
+revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+timestamp: 23 janvier 2015 00:00:23 CET
+operation: create
+```
+
+Each issued command is recorded with:
+
+* A sequence number, which serves as an identifier.
+* Associated content and metadata revision SHA-1.
+* The type of associated operation (a content creation, deletion or metadata update).
+* A timestamp.
