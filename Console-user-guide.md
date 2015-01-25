@@ -513,3 +513,76 @@ $ tree 2dbc2b4893c28963f181cc28839ab9951f5fc769
      fileName: test.pdf
 ```
 
+
+
+## Configuration
+
+Configuration allows you to tweak various behaviours of the console.
+Current console configuration can be displayed using the `config` command:
+
+```yaml
+$ config
+default:
+  node: ''
+  repository: ''
+discovery:
+  enabled: true
+  group: 235.141.20.10
+  port: 23875
+  ttl: 3
+  pingInterval: 60 seconds
+display:
+  format: yaml
+  color: true
+  pretty: true
+  progress: true
+  http: false
+editor: ''
+```
+
+Each configuration property has a default value which can be overloaded on a per-user basis.
+The previous example shows all default values.
+
+In order to change the value of a given property, use the `set` command:
+
+```
+$ set discovery.enabled false
+ok
+```
+
+A property value can also be reset to its default value with the `unset` command,
+and all properties values can be reset using the `reset` command.
+
+Let's see the various configuration properties:
+
+### Default
+
+Theses properties allow you to specify a node and a repository to automatically connect to at console startup.
+
+* `default.node` is the URI of the node to automatically connect to at console startup. Ignored if empty.
+* `default.repository` is the name or GUID of the repository to automatically use at console startup. Ignored if empty.
+
+### Discovery
+
+Theses properties allow you to tweak the console discovery module. This module finds running nodes by using a multicast 
+discovery protocol, in order to provide URI autocompletion for the `connect` command.
+
+* `discovery.enabled` specifies if the discovery module is enabled or not. If it is disabled, URI autocompletion will be unavailable.
+* `discovery.group` is the multicast group IP address to use.
+* `discovery.port` is the port to use.
+* `discovery.ttl` specifies the _time to live_ of the discovery packets sent.
+* `discovery.pingInterval` is the rate at which discovery requests are issued. Please be warned that increasing this rate may cause major congestion on your network!
+
+### Display
+
+Theses properties allow you to tweak the display of the console.
+
+* `display.format` specifies the format used to render responses. Possible values are `yaml` and `json`.
+* `display.color` specifies if colored rendering is enabled or not.
+* `display.pretty` enables tidying of rendered yaml intended for the human user.
+* `display.progress` enables progress percentage to be displayed during long IO operations (mainly uploads and downloads).
+* `display.http` enables HTTP dialog with current node to be displayed.
+
+### Editor
+
+* `editor` specifies the editor to use to update metadata, as explained before.
