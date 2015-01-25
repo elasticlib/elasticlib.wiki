@@ -380,3 +380,136 @@ Each issued command is recorded with:
 * Associated content and metadata revision SHA-1.
 * The type of associated operation (a content creation, deletion or metadata update).
 * A timestamp.
+
+
+
+## Managing replications
+
+Replications enable you to synchronize your repositories. In order to demonstrate this,
+let's create another repository called _backup_:
+
+```
+$ create repository /home/user/backup
+ok
+```
+
+Use the `create replication` command to create a replication. Its first argument is the
+source repository and its second one is the destination repository:
+
+```
+$ create replication repo backup
+ok
+```
+
+Replications are:
+* Asynchronous: the above command returns immediately, but the replication occurs in the background afterwards.
+* Continuous: once the replication is set up, any past or future operation on the source repository
+is replicated on the destination repository.
+* One-way: If you want to set up a two-way synchronization, create another replication from the destination
+repository to the source one.
+
+The status of all replications of a given node can be displayed using the `replications` command:
+
+```yaml
+$ replications 
+source:
+  name: repo
+  guid: 58a55286b1d7f6835b2f396b64611259
+  path: /home/user/test
+destination:
+  name: backup
+  guid: 0207866955994d5b3bedd03df2b41a3b
+  path: /home/user/backup
+started: true
+agent:
+  curSeq: 4
+  maxSeq: 4
+  state: waiting
+```
+
+As you can guess from the above example, replications can be temporary paused. A stopped replication 
+keeps its state, but no longer replicates operations. The following stops and restarts our replication:
+
+```
+$ stop test backup 
+ok
+$ start test backup 
+ok
+```
+
+In the above example, the _agent_ property displays information about the agent which actually performs
+the replication. With each started replication is associated an agent which reads the source repository
+history and copies operations based on this history. The _maxSeq_ is the maximum event sequence number of
+the history and the _curSeq_ is the sequence number of the currently processed event.
+
+Replications can be deleted using the `drop replication` command:
+
+```
+$ drop replication test backup
+```
+
+This does not undo replicated operations, but no future operation will be replicated and the state of
+the replication is deleted.
+
+
+
+## Resolving conflicts
+
+Replications can lead to conflictual changes to be shared between repositories. Let's say you have
+imported the same content on source and destination repositories. You then update this content on both
+repositories, but with a different change on the same metadata property. Set up a replication between 
+these repositories for the conflict to happen.
+
+If there is a conflict on a given content, the `head` command will display the two conflicting 
+metadata revisions. You can resolve the conflict by updating the content. 
+Both revisions will be prompted in the editor:
+
+```yaml
+#revision f747f29897e2be78956b4e127c9fdee0a72e94a0
+contentType: application/pdf
+description: This is a test
+fileName: test.pdf
+
+#revision 6cf64e08ea75de86dd23e27709d8ff083700024a
+contentType: application/pdf
+description: Another change
+fileName: test.pdf
+```
+
+Edit the file, save and close the editor in order to resolve the conflict:
+
+```yaml
+contentType: application/pdf
+description: Merged change
+fileName: test.pdf
+```
+
+The full revision tree can be displayed using the `tree` command:
+
+```
+$ tree 2dbc2b4893c28963f181cc28839ab9951f5fc769 
+*    revision: f9d6b7acccc54cb1ce14a23791c907d23fc53f12
+|\   metadata:
+| |    contentType: application/pdf
+| |    description: Merged change
+| |    fileName: test.pdf
+| |  
+| *  revision: 6cf64e08ea75de86dd23e27709d8ff083700024a
+| |  metadata:
+| |    contentType: application/pdf
+| |    description: Another change
+| |    fileName: test.pdf
+| |  
+* |  revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
+| |  metadata:
+| |    contentType: application/pdf
+| |    description: This is a test
+| |    fileName: test.pdf
+| |  
+|/
+*  revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
+   metadata:
+     contentType: application/pdf
+     fileName: test.pdf
+```
+
