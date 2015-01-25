@@ -75,7 +75,7 @@ For instance, if you want to create a repository named _repo_ in you home direct
 connect to a node running on localhost and type:
 
 ```
-$ create repository ~/repo
+$ create repository /home/user/repo
 ```
 
 The repository root folder (here _repo_) must not exist or be empty at creation time. A repository may be
