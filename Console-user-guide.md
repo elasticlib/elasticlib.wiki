@@ -161,7 +161,7 @@ _Import a PDF file called test.pdf_
 
 ```yaml
 $ put test.pdf
-operation: create               
+operation: create
 content: 2dbc2b4893c28963f181cc28839ab9951f5fc769
 revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
 ```
@@ -171,17 +171,17 @@ _Import a folder called dir_
 ```yaml
 $ put dir
 Processing: dir/first.pdf
-operation: create               
+operation: create
 content: 8ccac60d70f078887d34248fca9ce71995de5129
 revision: 6f6a11072dbb0b0f9c89ca932488e977dc4a78d2
 
 Processing: dir/aSubDir/second.png
-operation: create               
+operation: create
 content: 46fcbf2b73ec92600168b65f256712342bb3b45b
 revision: 1fb842e1c7d90f01a234a2268d34664b7d257cd1
 
 Processing: dir/aSubDir/third.mp3
-operation: create               
+operation: create
 content: 10675883f078d449beafb3e11e2da94705e2f89b
 revision: 0a27f4fecc884b56e08cc20fe14a75086e422d3c
 ```
@@ -493,19 +493,19 @@ $ tree 2dbc2b4893c28963f181cc28839ab9951f5fc769
 | |    contentType: application/pdf
 | |    description: Merged change
 | |    fileName: test.pdf
-| |  
+| |
 | *  revision: 6cf64e08ea75de86dd23e27709d8ff083700024a
 | |  metadata:
 | |    contentType: application/pdf
 | |    description: Another change
 | |    fileName: test.pdf
-| |  
+| |
 * |  revision: f747f29897e2be78956b4e127c9fdee0a72e94a0
 | |  metadata:
 | |    contentType: application/pdf
 | |    description: This is a test
 | |    fileName: test.pdf
-| |  
+| |
 |/
 *  revision: 60cd476e4068863c450dd33afbe5ad5800b9e6ac
    metadata:
