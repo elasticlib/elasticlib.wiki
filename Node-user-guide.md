@@ -93,3 +93,24 @@ If empty, all known remotes are contacted.
 
 * `storage.sync.enabled` Whether deffered databases are periodically flushed.
 * `storage.sync.interval` Periodicity at which deffered databases are flushed.
+
+### JE
+
+Any valid Berkeley DB JE configuration can be added in the _config.yml_ file and
+will be used to configure the database environnements used by:
+* The node backend storage
+* Each repository internal database
+
+Please look at the [Berkeley DB Java Edition documentation](http://docs.oracle.com/cd/E17277_02/html/java/com/sleepycat/je/EnvironmentConfig.html) 
+to see all valid configuration properties.
+
+For instance, if you want to set the `je.lock.timeout` and `je.lock.nLockTables` properties, 
+add the following in your configuration file:
+
+```yaml
+je:
+  lock:
+    timeout: 60 seconds
+    nLockTables: 1
+```
+
