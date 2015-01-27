@@ -1,10 +1,10 @@
 The console lets you access a node throught the command line. It can be started with the following command:
 
 ```
-$ [INSTALL_DIR]/elasticlib/bin/elasticlib
+$ <install_dir>/elasticlib/bin/elasticlib
 ```
 
-where `[INSTALL_DIR]` is the Elasticlib installation parent directory. Please note that you certainly want to add the `[INSTALL_DIR]/elasticlib/bin/` directory to your `PATH`.
+where `<install_dir>` is the Elasticlib installation parent directory. Please note that you certainly want to add the `<install_dir>/elasticlib/bin/` directory to your `PATH`.
 
 
 
@@ -27,10 +27,10 @@ $ command arg0 arg1   'arg with space'
 If you ever feel lost, the `help` command lists all available commands. In order to display more information about a given command, type:
 
 ```
-$ help '[COMMAND_NAME]'
+$ help <command>
 ```
 
-where `[COMMAND_NAME]` is the name of the command you are looking help for. Quotes may be omitted if the name of this command does not contain any space.
+where `<command>` is the name of the command you are looking help for. The command name has to be quoted if it contains any space.
 
 
 
@@ -217,10 +217,10 @@ to be done, you have to define which editor to use in the console configuration.
 see latter all configuration related things, for the moment please type:
 
 ```
-$ set editor [EDITOR]
+$ set editor <editor>
 ```
 
-Where you have to replace `[EDITOR]` with your favorite editor.
+Where you have to replace `<editor>` with your favorite editor.
 Some possibilities that are expected to work properly:
 
 * `'gedit -sw'`
