@@ -28,6 +28,17 @@ Each node uses a dedicated home directory in order to store various things:
 
 
 
+## Logging
+
+ElasticLib uses the [Logback logging library](http://logback.qos.ch/).
+
+Logs are written in a rolling file located in the _logs_ folder under the node home directory.
+Additionally, if you run a node in the foreground, they will also be redirected to the standard output.
+
+Logging may be configured installation-wise by editing the `<install_dir>/elasticlib/node/resources/logback.xml` file.
+
+
+
 ## Configuration
 
 Node configuration comes from two sources:
