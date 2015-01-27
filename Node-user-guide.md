@@ -25,3 +25,71 @@ Each node uses a dedicated home directory in order to store various things:
 * Configuration
 * Log files
 * A Berkeley DB database
+
+
+
+## Configuration
+
+Node configuration comes from two sources:
+* Default configuration, which should be appropriate in most cases.
+* The _config.yml_ file located in the node home directory, which overload the default configuration.
+
+Please note that actual configuration is logged at startup.
+
+If you want to edit your _config.yml_ file, all configuration properties follow:
+
+### Node
+
+* `node.name` Node name. Generated at runtime if empty.
+* `node.uris` URI(s) this node will publish itself in the cluster so that remote nodes may connect to it. Generated at runtime if empty.
+
+### HTTP
+
+* `http.host` Node bind host.
+* `http.port` Node TCP port.
+* `http.context` Node deployment context.
+
+### Discovery
+
+#### Multicast
+
+* `discovery.multicast.listen` Whether listening to multicast discovery requests is enabled. 
+If disabled, this node will not be discoverable by other ones.
+* `discovery.multicast.ping.enabled` Whether discovery by multicast requests is enabled.
+* `discovery.multicast.ping.interval` Multicast discovery requests interval.
+* `discovery.multicast.group` Multicast discovery group address. 
+Valid multicast group addresses are in the range 224.0.0.0 to 239.255.255.255, inclusive (Class D IP addresses). 
+The address 224.0.0.0 is reserved and should not be used.
+* `discovery.multicast.port` Multicast discovery port.
+* `discovery.multicast.ttl` Multicast discovery packets time to live. 
+Must be in the range 0 to 255, inclusive. If TTL is set to 0, packets are only delivered locally.
+
+#### Unicast
+
+* `discovery.unicast.enabled` Whether unicast discovery is enabled.
+* `discovery.unicast.interval` Unicast discovery task scheduling interval.
+* `discovery.unicast.uris` URI(s) of the remotes node to contact for unicast discovery. 
+If empty, all known remotes are contacted.
+
+### Remotes
+
+* `remotes.ping.enabled` Whether remote nodes ping is enabled.
+* `remotes.ping.interval` Remote nodes exchange ping task scheduling interval.
+* `remotes.cleanup.enabled` Whether unreachable remote nodes are automatically removed.
+* `remotes.cleanup.interval` Unreachable remote nodes cleanup task scheduling interval.
+
+### Tasks
+
+* `tasks.poolSize` Asynchronous tasks executor pool size.
+
+### Staging
+
+* `staging.maxSize` Maximum number of suspended content staging sessions.
+* `staging.timeout` Suspended content staging sessions timeout.
+* `staging.cleanup.enabled` Whether suspended content staging sessions are periodically cleaned.
+* `staging.cleanup.interval` Periodicity at which suspended content staging sessions cleanup is performed.
+
+### Storage
+
+* `storage.sync.enabled` Whether deffered databases are periodically flushed.
+* `storage.sync.interval` Periodicity at which deffered databases are flushed.
