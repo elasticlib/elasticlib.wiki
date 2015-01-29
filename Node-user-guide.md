@@ -1,7 +1,7 @@
 An ElasticLib node is a process which manages repositories on a given computer. 
 It exposes an HTTP API but is also a client of this same HTTP API, in order to communicate with remote nodes.
 
-## Running a node
+## Running a node
 
 In order to run a node, type:
 
@@ -19,7 +19,7 @@ Where:
 
 
 
-## The node home directory
+## The node home directory
 
 Each node uses a dedicated home directory in order to store various things:
 * Configuration
@@ -28,7 +28,7 @@ Each node uses a dedicated home directory in order to store various things:
 
 
 
-## Logging
+## Logging
 
 ElasticLib uses the [Logback logging library](http://logback.qos.ch/).
 
@@ -39,7 +39,7 @@ Logging may be configured installation-wise by editing the `<install_dir>/elasti
 
 
 
-## Configuration
+## Configuration
 
 Node configuration comes from two sources:
 * Default configuration, which should be appropriate in most cases.
@@ -51,23 +51,33 @@ If you want to edit your _config.yml_ file, all configuration properties follow:
 
 ### Node
 
-* `node.name` Node name. Generated at runtime if empty.
+Theses properties define how the node will publish itself to other nodes. They default to empty values,
+meaning that corresponding values will be dynamically generated at runtime.
+
+* `node.name` Node name. If empty, the node takes the name of its host.
 * `node.uris` URI(s) this node will publish itself in the cluster so that remote nodes may connect to it. Generated at runtime if empty.
 
 ### HTTP
 
-* `http.host` Node bind host.
-* `http.port` Node TCP port.
-* `http.context` Node deployment context.
+The node API is exposed over HTTP, with following settings:
+
+* `http.host` Node bind host. Defaults to `0.0.0.0` (that is, any local address).
+* `http.port` Node TCP port. Defaults to `9400`.
+* `http.context` Node deployment context. Default to `/`.
 
 ### Discovery
 
+The discovery module allows the node to find remotes without configuration.
+
 #### Multicast
+
+Multicast discovery is done by sending periodically IP multicast requests. All nodes configured to listen
+to theses requests will respond to them.
 
 * `discovery.multicast.listen` Whether listening to multicast discovery requests is enabled. 
 If disabled, this node will not be discoverable by other ones.
 * `discovery.multicast.ping.enabled` Whether discovery by multicast requests is enabled.
-* `discovery.multicast.ping.interval` Multicast discovery requests interval.
+* `discovery.multicast.ping.interval` Multicast discovery requests interval. Please be warned that increasing this rate may cause major congestion on your network!
 * `discovery.multicast.group` Multicast discovery group address. 
 Valid multicast group addresses are in the range 224.0.0.0 to 239.255.255.255, inclusive (Class D IP addresses). 
 The address 224.0.0.0 is reserved and should not be used.
@@ -77,6 +87,9 @@ Must be in the range 0 to 255, inclusive. If TTL is set to 0, packets are only d
 
 #### Unicast
 
+Unicast discovery is done by requesting a list of nodes to one or several predefined
+gossip node(s).
+
 * `discovery.unicast.enabled` Whether unicast discovery is enabled.
 * `discovery.unicast.interval` Unicast discovery task scheduling interval.
 * `discovery.unicast.uris` URI(s) of the remotes node to contact for unicast discovery. 
@@ -84,16 +97,22 @@ If empty, all known remotes are contacted.
 
 ### Remotes
 
+This module periodically pings all known remotes to ensure they are up and reachable.
+
 * `remotes.ping.enabled` Whether remote nodes ping is enabled.
-* `remotes.ping.interval` Remote nodes exchange ping task scheduling interval.
+* `remotes.ping.interval` Remote nodes ping task scheduling interval.
 * `remotes.cleanup.enabled` Whether unreachable remote nodes are automatically removed.
 * `remotes.cleanup.interval` Unreachable remote nodes cleanup task scheduling interval.
 
 ### Tasks
 
-* `tasks.poolSize` Asynchronous tasks executor pool size.
+Periodic tasks settings.
+
+* `tasks.poolSize` Tasks executor thread pool size.
 
 ### Staging
+
+Staging allows resumable content upload. Corresponding settings follow:
 
 * `staging.maxSize` Maximum number of suspended content staging sessions.
 * `staging.timeout` Suspended content staging sessions timeout.
@@ -101,6 +120,8 @@ If empty, all known remotes are contacted.
 * `staging.cleanup.interval` Periodicity at which suspended content staging sessions cleanup is performed.
 
 ### Storage
+
+Storage module misc settings.
 
 * `storage.sync.enabled` Whether deffered databases are periodically flushed.
 * `storage.sync.interval` Periodicity at which deffered databases are flushed.
