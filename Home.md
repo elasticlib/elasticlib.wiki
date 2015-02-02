@@ -15,3 +15,7 @@ Learn how to use the ElasticLib console, which lets you access a node throught t
 ## [[Node user guide]]
 
 More about running and configuring an ElasticLib node.
+
+## [[Contributing]]
+
+Any contribution is appreciated! Please read this page to see how you can contribute to make ElasticLib better.
