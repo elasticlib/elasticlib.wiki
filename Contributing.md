@@ -83,3 +83,35 @@ and NOT ending with a period.
 * The second line is blank, and subsequential lines should contain a detailed description
 of the change, wrapped to 72 characters.
 
+## Code base organization
+
+ElasticLib is a multi-modules Maven project:
+
+* The parent project `elasticlib` defines modules, dependency management and shared configuration.
+* `elasticlib-common` contains code shared by the node and the console applications.
+* `elasticlib-node` is the node app module.
+* `elasticlib-console` is the console app module
+* `elasticlib-distribution` is a module which generates a distribuable archive of the project.
+
+Each module is organized following the Maven conventions.
+
+
+
+## Tests
+
+Overall test coverage is currently around 55% with almost 600 tests.
+
+* The `elasticlib-common` module is covered at 80%, mainly with unit tests.
+Unit tests are easy to write for this module code base because it does not depend on any
+external resource on the file-system or the network. Being used by all other modules, it is of
+primary importance for this module to have a good test coverage.
+
+* The `elasticlib-node` module is covered at 55%, mostly with integration tests.
+Writing unit tests is a pain for this module as most parts of its code base depend on external
+resources which should be mocked. For this reason, tests of this modules are mostly integration ones:
+resources and underlying components are generally not mocked.
+
+* The `elasticlib-console` module is only covered at 25%, consisting of unit tests on sensitive
+parts of its code base. At this point, the ratio of the cost associated with the maintenance of a
+larger set of tests and what it can bring has not been deemed interesting for this module. However
+it could change in the future.
