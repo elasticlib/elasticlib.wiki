@@ -223,13 +223,18 @@ $ set editor <editor>
 ```
 
 Where you have to replace `<editor>` with your favorite editor.
-Some possibilities that are expected to work properly:
+Some possibilities that are expected to work properly on Linux:
 
 * `'gedit -sw'`
 * `'gvim -f'`
 * `emacs`
 * `kate`
 * `kwrite`
+
+And for Windows users:
+
+* `notepad.exe`
+* `'C:\Program Files (x86)\Notepad++\notepad++.exe -multiInst -notabbar -nossesion -noPlugin'`
 
 Now, let's say you want to add a description to the previously imported _test.pdf_ file:
 
