@@ -6,6 +6,8 @@ $ <install_dir>/elasticlib/bin/elasticlib
 
 where `<install_dir>` is the Elasticlib installation parent directory. Please note that you certainly want to add the `<install_dir>/elasticlib/bin/` directory to your `PATH`.
 
+The same applies to Windows, except that you have to use the `elasticlib.cmd` command instead of `elasticlib`.
+
 
 
 ## Syntax
