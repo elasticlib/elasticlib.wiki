@@ -32,10 +32,11 @@ Each node uses a dedicated home directory in order to store various things:
 
 ElasticLib uses the [Logback logging library](http://logback.qos.ch/).
 
-Logs are written in a rolling file located in the _logs_ folder under the node home directory.
-Additionally, if you run a node in the foreground, they are also redirected to the standard output.
+Logging may be configured by editing the `logback.xml` file located in the node home directory.
 
-Logging may be configured installation-wise by editing the `<install_dir>/elasticlib/node/resources/logback.xml` file.
+The default node home directory already contains a `logback.xml` file with the following configuration:
+* Logs are written in a rolling file located in the _logs_ folder under the node home directory.
+* Additionally, if you run a node in the foreground, they are also redirected to the standard output.
 
 
 
@@ -43,11 +44,11 @@ Logging may be configured installation-wise by editing the `<install_dir>/elasti
 
 Node configuration comes from two sources:
 * Default configuration, which should be appropriate in most cases.
-* The _config.yml_ file located in the node home directory, which overloads the default configuration.
+* The `config.yml` file located in the node home directory, which overloads the default configuration.
 
 Note that actual configuration is outputted on logs at startup.
 
-If you want to edit your _config.yml_ file, all configuration properties follow:
+If you want to edit your `config.yml` file, all configuration properties follow:
 
 ### Node
 
