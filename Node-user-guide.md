@@ -17,6 +17,11 @@ Where:
   * `stop` to stop execution of a node running in the background.
 * `[elasticlib_home]` is the node home directory. This parameter is optional and defaults to `<install_dir>/elasticlib/node/home`.
 
+The same applies to Windows, except that you have to use the `elasticlibd.cmd` command instead of `elasticlibd`. Furthermore, to execute the node in the background, you have to install it as a Windows service. To this end, the following values are available for the `<mode>` parameter on Windows:
+* `install` to install the node as a Windows service.
+* `remove` to uninstall the already installed node Windows service.
+* `manage` to launch the node Windows service admin panel. 
+
 
 
 ## The node home directory
